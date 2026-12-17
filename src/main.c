@@ -6,6 +6,7 @@
 #include "semantic.h"
 #include "ir.h"
 #include "optimizer.h"
+#include "codegen.h"
 
 int main(int argc, char *argv[]) {
     if (argc < 2) { printf("Matumizi: ./minic <faili.mini>\n"); return 1; }
@@ -26,14 +27,11 @@ int main(int argc, char *argv[]) {
     printf("--- Hatua ya 3: Semantic ---\n");
     semantic_analysis(ast);
     
-    printf("\n--- Hatua ya 4: Original IR (Kabla ya Uboreshaji) ---\n");
-    generate_ir(ast);
-    
-    printf("\n--- Hatua ya 5: Optimization ---\n");
+    printf("\n--- Hatua ya 4: Optimization ---\n");
     optimize_ast(ast);
     
-    printf("\n--- Hatua ya 6: Optimized IR (Baada ya Uboreshaji) ---\n");
-    generate_ir(ast);
+    printf("\n--- Hatua ya 5: Code Generation ---\n");
+    generate_assembly(ast, "output.asm");
     
     free(src);
     return 0;

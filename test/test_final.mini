@@ -1,0 +1,13 @@
+namba x;
+x = 5;
+
+ikiwa (x > 3) {
+    andika(x);
+} sivyo {
+    andika(0);
+}
+
+wakati (x > 0) {
+    andika(x);
+    x = x - 1;
+}
