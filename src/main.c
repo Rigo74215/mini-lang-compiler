@@ -4,6 +4,7 @@
 #include "parser.h"
 #include "ast.h"
 #include "semantic.h"
+#include "ir.h"
 
 int main(int argc, char *argv[]) {
     if (argc < 2) { printf("Matumizi: ./minic <faili.mini>\n"); return 1; }
@@ -20,10 +21,13 @@ int main(int argc, char *argv[]) {
     
     printf("--- Hatua ya 2: Uchambuzi wa Sarufi (AST) ---\n");
     Node *ast = parse_program();
-    print_ast(ast, 0);
+    // print_ast(ast, 0); // Commented out to keep output clean, uncomment to see tree
     
     printf("--- Hatua ya 3: Uchambuzi wa Kimantiki ---\n");
     semantic_analysis(ast);
+    
+    printf("--- Hatua ya 4: Uzalishaji wa Kodi ya Kati (IR) ---\n");
+    generate_ir(ast);
     
     free(src);
     return 0;

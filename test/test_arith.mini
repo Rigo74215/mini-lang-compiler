@@ -1,0 +1,17 @@
+namba a;
+namba b;
+namba c;
+a = 10;
+b = 20;
+c = a + b * 2;
+andika(c);
+
+ikiwa (a < b) {
+    andika(a);
+} sivyo {
+    andika(b);
+}
+
+wakati (a > 0) {
+    a = a - 1;
+}
