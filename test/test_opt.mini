@@ -1,0 +1,7 @@
+namba x;
+x = 10 + 20; 
+namba y;
+y = x * 1; 
+namba z;
+z = y + 0; 
+andika(z);
